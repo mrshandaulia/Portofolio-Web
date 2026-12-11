@@ -68,7 +68,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-28 bg-gradient-to-br from-[#ff1493] via-[#e0107f] to-[#c00b6b] text-white relative overflow-hidden"
+      className="py-20 sm:py-28 bg-gradient-to-br from-[#ff1493] via-[#e0107f] to-[#c00b6b] text-white relative overflow-hidden"
     >
       {/* Background blobs */}
       <div
@@ -89,13 +89,13 @@ export default function Contact() {
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-white/60 text-sm tracking-widest uppercase mb-3">
             Don't be shy
@@ -150,7 +150,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-white/50 text-xs">{item.label}</p>
-                      <p className="text-white text-sm">{item.value}</p>
+                      <p className="text-white text-sm break-words">{item.value}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -186,7 +186,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="bg-white rounded-3xl p-8 shadow-2xl">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl">
               <h4
                 className="text-black text-xl mb-6"
                 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}
@@ -194,7 +194,7 @@ export default function Contact() {
                 Send a message 💌
               </h4>
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block mb-1.5 text-xs text-gray-500 uppercase tracking-wide">
                       Name

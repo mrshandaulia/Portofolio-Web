@@ -60,7 +60,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-28 bg-black text-white relative overflow-hidden"
+      className="py-20 sm:py-28 bg-black text-white relative overflow-hidden"
     >
       {/* Background decoration */}
       <div
@@ -87,13 +87,13 @@ export default function Skills() {
         }}
       />
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-[#ff1493] text-sm tracking-widest uppercase mb-3">
             What I work with
@@ -118,7 +118,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: catIdx * 0.15 }}
-              className="bg-white/4 backdrop-blur-sm rounded-2xl p-7 border border-white/8 hover:border-[#ff1493]/30 transition-colors"
+              className="bg-white/4 backdrop-blur-sm rounded-2xl p-5 sm:p-7 border border-white/8 hover:border-[#ff1493]/30 transition-colors"
             >
               {/* Category header */}
               <div className="flex items-center gap-3 mb-6">

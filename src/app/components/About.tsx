@@ -33,7 +33,7 @@ const traits = [
 
 export default function About() {
   return (
-    <section id="about" className="py-28 bg-black text-white relative overflow-hidden">
+    <section id="about" className="py-20 sm:py-28 bg-black text-white relative overflow-hidden">
       {/* Background decoration */}
       <div
         className="absolute top-0 left-0 w-full h-full pointer-events-none"
@@ -50,14 +50,14 @@ export default function About() {
         }}
       />
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-[#ff1493] text-sm tracking-widest uppercase mb-3">
             Get to know me
@@ -71,7 +71,7 @@ export default function About() {
         </motion.div>
 
         {/* Two-column layout */}
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center mb-20">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center mb-16 sm:mb-20">
           {/* LEFT — Polaroid photo frame */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -139,7 +139,7 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, type: "spring" }}
-                className="absolute -bottom-8 -right-8 w-24 h-24 bg-[#ff1493] rounded-full flex flex-col items-center justify-center shadow-xl"
+                className="absolute -bottom-8 -right-2 sm:-right-8 w-24 h-24 bg-[#ff1493] rounded-full flex flex-col items-center justify-center shadow-xl"
                 style={{ zIndex: 2 }}
               >
                 <p

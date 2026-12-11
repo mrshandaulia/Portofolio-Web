@@ -50,7 +50,7 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-28 bg-[#080808] text-white relative overflow-hidden">
+    <section id="experience" className="py-20 sm:py-28 bg-[#080808] text-white relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -58,12 +58,12 @@ export default function Experience() {
             "radial-gradient(ellipse 45% 55% at 100% 15%, rgba(255,20,147,0.12) 0%, transparent 65%), radial-gradient(ellipse 45% 55% at 0% 85%, rgba(255,179,217,0.05) 0%, transparent 65%)",
         }}
       />
-      <div className="container mx-auto px-6 relative">
+      <div className="container mx-auto px-4 sm:px-6 relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-[#ff1493] text-sm tracking-widest uppercase mb-3">
             Leadership · teamwork · impact
@@ -85,7 +85,7 @@ export default function Experience() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="group relative overflow-hidden rounded-3xl border border-[#ff1493]/25 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-7 md:p-9 mb-6 shadow-[0_20px_70px_rgba(0,0,0,0.25)]"
+            className="group relative overflow-hidden rounded-3xl border border-[#ff1493]/25 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-5 sm:p-7 md:p-9 mb-6 shadow-[0_20px_70px_rgba(0,0,0,0.25)]"
           >
             <div className="absolute -right-20 -top-24 w-72 h-72 rounded-full bg-[#ff1493]/10 blur-3xl transition-opacity group-hover:bg-[#ff1493]/15" />
             <div className="absolute left-0 top-8 bottom-8 w-1 rounded-r-full bg-gradient-to-b from-[#ff1493] to-[#ffb3d9]" />
@@ -140,7 +140,7 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="group relative overflow-hidden p-6 rounded-2xl border border-white/[0.09] bg-white/[0.035] hover:bg-white/[0.06] hover:border-[#ff1493]/35 hover:-translate-y-1 transition-all duration-300"
+                className="group relative overflow-hidden p-5 sm:p-6 rounded-2xl border border-white/[0.09] bg-white/[0.035] hover:bg-white/[0.06] hover:border-[#ff1493]/35 hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#ff1493]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-4">

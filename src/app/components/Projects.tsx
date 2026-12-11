@@ -46,7 +46,7 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-28 bg-white relative overflow-hidden">
+    <section id="projects" className="py-20 sm:py-28 bg-white relative overflow-hidden">
       {/* Background decoration */}
       <div
         className="absolute bottom-0 left-0 w-1/2 h-1/2 pointer-events-none"
@@ -56,13 +56,13 @@ export default function Projects() {
         }}
       />
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-[#ff1493] text-sm tracking-widest uppercase mb-3">
             What I've built
@@ -117,7 +117,7 @@ export default function Projects() {
               </div>
 
               {/* Content */}
-              <div className="p-6">
+              <div className="p-5 sm:p-6">
                 <div className="mb-2">
                   <h3
                     className="text-xl text-black"

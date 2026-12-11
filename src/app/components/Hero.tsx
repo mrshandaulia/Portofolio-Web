@@ -47,7 +47,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10 py-10">
+      <div className="container mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 sm:gap-12 lg:gap-20 items-center relative z-10 py-10">
         {/* LEFT — Text content */}
         <div className="order-2 md:order-1 md:pl-8 lg:pl-16">
           <motion.div
@@ -68,7 +68,7 @@ export default function Hero() {
             transition={{ delay: 0.15, duration: 0.6 }}
           >
             <h1
-              className="text-5xl md:text-6xl lg:text-7xl mb-5 leading-tight"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-5 leading-tight"
               style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}
             >
               Hi, I'm <br />
@@ -90,18 +90,18 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-wrap gap-4 mb-10"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-10"
           >
             <a
               href="#projects"
-              className="px-8 py-3 bg-[#ff1493] text-white rounded-full hover:bg-[#e01183] transition-colors shadow-lg"
+              className="w-full sm:w-auto text-center px-8 py-3 bg-[#ff1493] text-white rounded-full hover:bg-[#e01183] transition-colors shadow-lg"
               style={{ boxShadow: "0 8px 24px rgba(255,20,147,0.35)" }}
             >
               View My Work
             </a>
             <a
               href="#contact"
-              className="px-8 py-3 border-2 border-black text-black rounded-full hover:bg-black hover:text-white transition-colors"
+              className="w-full sm:w-auto text-center px-8 py-3 border-2 border-black text-black rounded-full hover:bg-black hover:text-white transition-colors"
             >
               Contact Me
             </a>
@@ -112,10 +112,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
-            className="flex items-center gap-6 mb-10"
+            className="flex items-center justify-between sm:justify-start gap-3 sm:gap-6 mb-10"
           >
             {stats.map((s, i) => (
-              <div key={s.label} className="flex items-center gap-6">
+              <div key={s.label} className="flex items-center gap-3 sm:gap-6">
                 <div>
                   <p
                     className="text-3xl text-[#ff1493]"
@@ -157,7 +157,7 @@ export default function Hero() {
 
         {/* RIGHT — Profile photo frame */}
         <div className="order-1 md:order-2 flex justify-center items-center">
-          <div className="relative flex items-center justify-center" style={{ width: 340, height: 380 }}>
+          <div className="relative flex items-center justify-center w-[280px] h-[320px] sm:w-[340px] sm:h-[380px]">
             {/* Rotating outer ring */}
             <motion.div
               className="absolute"
@@ -239,7 +239,7 @@ export default function Hero() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.9 }}
-              className="absolute -right-16 top-10 bg-white rounded-2xl px-4 py-2.5 shadow-xl border border-gray-100"
+              className="absolute -right-3 sm:-right-16 top-10 bg-white rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl border border-gray-100"
               style={{ zIndex: 10 }}
             >
               <p className="text-xs font-medium text-gray-500"></p>
@@ -251,7 +251,7 @@ export default function Hero() {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.1 }}
-              className="absolute -left-16 bottom-16 bg-black text-white rounded-2xl px-4 py-2.5 shadow-xl"
+              className="absolute -left-3 sm:-left-16 bottom-16 bg-black text-white rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-xl"
               style={{ zIndex: 10 }}
             >
               <p className="text-xs text-gray-400"></p>

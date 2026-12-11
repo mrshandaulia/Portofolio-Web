@@ -84,7 +84,7 @@ export default function Education() {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
   return (
-    <section id="education" className="py-28 bg-white relative overflow-hidden">
+    <section id="education" className="py-20 sm:py-28 bg-white relative overflow-hidden">
       {/* Background decoration */}
       <div
         className="absolute top-0 right-0 w-1/2 h-1/2 pointer-events-none"
@@ -103,13 +103,13 @@ export default function Education() {
         }}
       />
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-[#ff1493] text-sm tracking-widest uppercase mb-3">
             My journey
@@ -137,7 +137,7 @@ export default function Education() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15 }}
-                  className="relative flex gap-8 mb-10 last:mb-0"
+                  className="relative flex gap-4 sm:gap-8 mb-8 sm:mb-10 last:mb-0"
                 >
                   {/* Timeline dot */}
                   <div className="relative flex-shrink-0">
@@ -156,7 +156,7 @@ export default function Education() {
                   {/* Card */}
                   <motion.div
                     whileHover={{ x: 4 }}
-                    className="flex-1 bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-[#ff1493]/20 transition-all"
+                    className="flex-1 min-w-0 bg-white border border-gray-100 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md hover:border-[#ff1493]/20 transition-all"
                   >
                     {/* Header */}
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
