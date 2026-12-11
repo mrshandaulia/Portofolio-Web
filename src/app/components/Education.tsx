@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
-const CAMPUS_IMG_1 = "/campus1.jpeg";
-const CAMPUS_IMG_2 = "/campus2.jpeg"; // Pastikan Anda menambahkan file campus2.jpeg di folder public
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const CAMPUS_IMG_1 = publicAsset("campus1.jpeg");
+const CAMPUS_IMG_2 = publicAsset("campus2.jpeg"); // Pastikan Anda menambahkan file campus2.jpeg di folder public
 
 type EducationRecord = {
   year: string;
@@ -63,19 +64,19 @@ const certifications: Certification[] = [
     name: "Certificate of Competence in Data Analyst",
     issuer: "Specialskills",
     pdf: {
-      url: "/certificate-data-analyst.pdf",
-      cover: "/certificate-data-analyst-cover.png",
+      url: publicAsset("certificate-data-analyst.pdf"),
+      cover: publicAsset("certificate-data-analyst-cover.png"),
     },
   },
   {
     name: "Junior Network Administrator",
     issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-    image: "/cert-juniornet.jpeg",
+    image: publicAsset("cert-juniornet.jpeg"),
   },
   {
     name: "Adobe Certified Professional in Visual Design Using Adobe Photoshop",
     issuer: "Adobe",
-    image: "/cert-adobe.jpg",
+    image: publicAsset("cert-adobe.jpg"),
   },
 ];
 

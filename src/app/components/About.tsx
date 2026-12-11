@@ -2,8 +2,7 @@ import { motion } from "motion/react";
 import { BarChart3, BrainCircuit, Users, BriefcaseBusiness } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
-const ABOUT_IMG =
-  "/profile.jpeg";
+const ABOUT_IMG = `${import.meta.env.BASE_URL}profile.jpeg`;
 
 const traits = [
   {

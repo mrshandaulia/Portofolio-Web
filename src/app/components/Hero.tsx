@@ -2,8 +2,7 @@ import { motion } from "motion/react";
 import { ArrowDown, Sparkles, Github, Linkedin, Instagram } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
-const PROFILE_IMG =
-  "/profile.jpeg";
+const PROFILE_IMG = `${import.meta.env.BASE_URL}profile.jpeg`;
 
 const socials = [
   { icon: <Github className="w-4 h-4" />, href: "https://github.com/mrshandaulia" },
