@@ -81,10 +81,10 @@ export default function Navigation() {
       </button>
 
       <div
-        className={`relative flex h-14 w-full items-center rounded-full border px-2.5 transition-all duration-300 sm:w-fit sm:px-3 ${
+        className={`relative ml-auto flex h-14 w-full items-center px-2.5 transition-all duration-300 sm:ml-0 sm:w-fit sm:rounded-full sm:border sm:px-3 ${
           scrolled
-            ? "border-black/10 bg-white/90 shadow-[0_12px_45px_rgba(0,0,0,.12)] backdrop-blur-xl dark:border-white/10 dark:bg-black/80 dark:shadow-[0_12px_45px_rgba(0,0,0,.35)]"
-            : "border-white/70 bg-white/75 shadow-[0_8px_35px_rgba(0,0,0,.08)] backdrop-blur-xl dark:border-white/10 dark:bg-black/70 dark:shadow-[0_8px_35px_rgba(0,0,0,.28)]"
+            ? "border-transparent bg-transparent dark:border-transparent sm:border-black/10 sm:bg-white/90 sm:shadow-[0_12px_45px_rgba(0,0,0,.12)] sm:backdrop-blur-xl dark:sm:border-white/10 dark:sm:bg-black/80 dark:sm:shadow-[0_12px_45px_rgba(0,0,0,.35)]"
+            : "border-transparent bg-transparent dark:border-transparent sm:border-white/70 sm:bg-white/75 sm:shadow-[0_8px_35px_rgba(0,0,0,.08)] sm:backdrop-blur-xl dark:sm:border-white/10 dark:sm:bg-black/70 dark:sm:shadow-[0_8px_35px_rgba(0,0,0,.28)]"
         }`}
       >
         <nav className="mx-auto hidden items-center gap-0.5 pl-2 pr-1 md:flex">

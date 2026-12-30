@@ -198,7 +198,7 @@ export default function Hero() {
       id="home"
       onMouseMove={handlePointerMove}
       onMouseLeave={() => setPointer({ x: 0, y: 0 })}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#fbfbfb] pt-20 transition-colors duration-300 dark:bg-[#080808] md:pt-24"
+      className="relative flex min-h-[100svh] items-start overflow-hidden bg-[#fbfbfb] pt-16 transition-colors duration-300 dark:bg-[#080808] md:items-center md:pt-24"
     >
       <motion.div
         aria-hidden
@@ -207,12 +207,12 @@ export default function Hero() {
       />
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
 
-      <div className="container relative z-10 mx-auto grid items-center gap-8 px-5 py-10 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:px-8 md:py-12 lg:gap-16">
+      <div className="container relative z-10 mx-auto grid items-center gap-3 px-4 py-3 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:px-8 md:py-12 lg:gap-16">
         <div className="order-2 md:order-1">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative mb-6 inline-flex items-center gap-2 rounded-full border border-[#ff1493]/20 bg-white px-4 py-2 text-xs font-medium text-[#ff1493] shadow-sm dark:bg-white/[0.06]"
+            className="relative mb-3 inline-flex items-center gap-2 rounded-full border border-[#ff1493]/20 bg-white px-3 py-1.5 text-[11px] font-medium text-[#ff1493] shadow-sm md:mb-6 md:px-4 md:py-2 md:text-xs dark:bg-white/[0.06]"
           >
             <Sparkles className="h-4 w-4" />
             Available for opportunities
@@ -229,7 +229,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.12 }}
-            className="mb-3 text-sm uppercase tracking-[0.32em] text-gray-400"
+            className="mb-2 text-[10px] uppercase tracking-[0.28em] text-gray-400 md:mb-3 md:text-sm md:tracking-[0.32em]"
           >
             Data · AI · Computer Vision
           </motion.p>
@@ -237,7 +237,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.65 }}
-            className="relative max-w-3xl text-[3.15rem] leading-[0.92] tracking-[-0.045em] text-black dark:text-white sm:text-6xl md:text-[5.2rem]"
+            className="relative max-w-3xl text-[2.65rem] leading-[0.92] tracking-[-0.04em] text-black sm:text-6xl md:text-[5.2rem] dark:text-white"
             style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}
           >
             Turning data into
@@ -255,7 +255,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.42 }}
-            className="mt-7 max-w-xl text-base leading-relaxed text-gray-500 sm:text-lg"
+            className="mt-4 hidden max-w-xl text-base leading-relaxed text-gray-500 md:block md:mt-7 sm:text-lg"
           >
             I'm Marshanda Aulia Saroinsong — a Computer Science graduate with a
             foundation in software development, data analytics, artificial
@@ -266,7 +266,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.52 }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            className="mt-6 hidden flex-col gap-3 md:flex sm:flex-row"
           >
             <a href="#projects" className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-[#ff1493] px-7 py-3.5 text-sm font-medium text-white shadow-[0_12px_35px_rgba(255,20,147,.28)] transition-transform hover:-translate-y-1">
               Explore my work
@@ -293,7 +293,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.68 }}
-            className="mt-9 flex items-center gap-3"
+            className="mt-6 hidden items-center gap-3 md:flex md:mt-9"
           >
             <span className="text-xs uppercase tracking-[0.2em] text-gray-400">Find me</span>
             {socials.map(({ icon: Icon, href, label }) => (
@@ -316,7 +316,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9, rotate: 3 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ delay: 0.25, duration: 0.75 }}
-          className="order-1 mx-auto flex h-[360px] w-[280px] items-center justify-center md:order-2 md:h-[500px] md:w-[380px]"
+          className="order-1 mx-auto flex h-[330px] w-[260px] items-center justify-center md:order-2 md:h-[500px] md:w-[380px]"
         >
           <motion.div
             animate={{ x: pointer.x, y: pointer.y }}
