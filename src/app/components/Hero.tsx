@@ -198,7 +198,7 @@ export default function Hero() {
       id="home"
       onMouseMove={handlePointerMove}
       onMouseLeave={() => setPointer({ x: 0, y: 0 })}
-      className="relative flex min-h-[100svh] items-start overflow-hidden bg-[#fbfbfb] pt-16 transition-colors duration-300 dark:bg-[#080808] md:items-center md:pt-24"
+      className="relative flex min-h-[100svh] items-start overflow-hidden bg-[#fbfbfb] pt-[68px] pb-10 transition-colors duration-300 dark:bg-[#080808] md:items-center md:pb-12 md:pt-24"
     >
       <motion.div
         aria-hidden
@@ -207,7 +207,7 @@ export default function Hero() {
       />
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
 
-      <div className="container relative z-10 mx-auto grid items-center gap-3 px-4 py-3 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:px-8 md:py-12 lg:gap-16">
+      <div className="container relative z-10 mx-auto grid items-center gap-4 px-4 py-2 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:px-8 md:py-12 lg:gap-16">
         <div className="order-2 md:order-1">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -255,7 +255,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.42 }}
-            className="mt-4 hidden max-w-xl text-base leading-relaxed text-gray-500 md:block md:mt-7 sm:text-lg"
+            className="mt-4 max-w-xl text-[13px] leading-relaxed text-gray-500 md:mt-7 md:text-base md:text-lg"
           >
             I'm Marshanda Aulia Saroinsong — a Computer Science graduate with a
             foundation in software development, data analytics, artificial
@@ -266,9 +266,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.52 }}
-            className="mt-6 hidden flex-col gap-3 md:flex sm:flex-row"
+            className="mt-5 flex flex-col gap-2.5 sm:flex-row md:mt-8 md:gap-3"
           >
-            <a href="#projects" className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-[#ff1493] px-7 py-3.5 text-sm font-medium text-white shadow-[0_12px_35px_rgba(255,20,147,.28)] transition-transform hover:-translate-y-1">
+            <a href="#projects" className="group relative inline-flex items-center justify-center gap-2 rounded-full bg-[#ff1493] px-5 py-3 text-sm font-medium text-white shadow-[0_12px_35px_rgba(255,20,147,.28)] transition-transform hover:-translate-y-1 md:gap-3 md:px-7 md:py-3.5">
               Explore my work
               <span className="grid h-6 w-6 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-1">→</span>
               <SilverSparkles
@@ -278,7 +278,7 @@ export default function Hero() {
                 ]}
               />
             </a>
-            <a href="#contact"             className="relative inline-flex items-center justify-center rounded-full border border-black/15 bg-white px-7 py-3.5 text-sm font-medium text-black transition-all hover:border-black hover:bg-black hover:text-white dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black">
+            <a href="#contact" className="relative inline-flex items-center justify-center rounded-full border border-black/15 bg-white px-5 py-3 text-sm font-medium text-black transition-all hover:border-black hover:bg-black hover:text-white dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-black md:px-7 md:py-3.5">
               Let's connect
               <SilverSparkles
                 positions={[
@@ -293,7 +293,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.68 }}
-            className="mt-6 hidden items-center gap-3 md:flex md:mt-9"
+            className="mt-5 flex items-center gap-2.5 md:mt-9 md:gap-3"
           >
             <span className="text-xs uppercase tracking-[0.2em] text-gray-400">Find me</span>
             {socials.map(({ icon: Icon, href, label }) => (
@@ -316,7 +316,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9, rotate: 3 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ delay: 0.25, duration: 0.75 }}
-          className="order-1 mx-auto flex h-[330px] w-[260px] items-center justify-center md:order-2 md:h-[500px] md:w-[380px]"
+          className="order-1 mx-auto flex h-[290px] w-[230px] items-center justify-center md:order-2 md:h-[500px] md:w-[380px]"
         >
           <motion.div
             animate={{ x: pointer.x, y: pointer.y }}
@@ -363,18 +363,18 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ repeat: Infinity, duration: 3.5 }}
-              className="absolute -left-12 top-16 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-xl backdrop-blur"
+              className="absolute -left-5 top-14 rounded-xl border border-white/70 bg-white/90 px-2.5 py-2 shadow-xl backdrop-blur md:-left-12 md:top-16 md:rounded-2xl md:px-4 md:py-3"
             >
-              <p className="text-sm font-semibold text-black">Data Analytics</p>
+              <p className="text-[10px] font-semibold text-black md:text-sm">Data Analytics</p>
             </motion.div>
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 4.2 }}
-              className="absolute -right-14 bottom-20 rounded-2xl bg-black px-4 py-3 text-white shadow-xl"
+              className="absolute -right-5 bottom-16 rounded-xl bg-black px-2.5 py-2 text-white shadow-xl md:-right-14 md:bottom-20 md:rounded-2xl md:px-4 md:py-3"
             >
-              <p className="text-sm font-semibold">AI & Vision</p>
+              <p className="text-[10px] font-semibold md:text-sm">AI & Vision</p>
             </motion.div>
-            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-5 py-2 text-xs font-medium shadow-lg">
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[10px] font-medium shadow-lg md:-bottom-3 md:px-5 md:py-2 md:text-xs">
               Marshanda Aulia Saroinsong
             </div>
           </motion.div>
