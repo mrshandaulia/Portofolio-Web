@@ -1,11 +1,13 @@
 import { motion } from "motion/react";
 import { BarChart3, BellRing, BrainCircuit, Leaf, Smartphone } from "lucide-react";
 
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 const projects = [
   {
     title: "Cafe Sales Performance Analysis",
     period: "Nov 2026",
-    image: "/project-covers/cafe-sales.svg",
+    image: publicAsset("project-covers/cafe-sales.svg"),
     imageAlt: "Visual dashboard analisis penjualan cafe",
     icon: <BarChart3 className="w-12 h-12" />,
     visual: "dashboard",
@@ -19,7 +21,7 @@ const projects = [
   {
     title: "Earthquake Alert Automation",
     period: "Sep 2026",
-    image: "/project-covers/earthquake-alert.svg",
+    image: publicAsset("project-covers/earthquake-alert.svg"),
     imageAlt: "Visual dashboard monitoring gempa dan notifikasi otomatis",
     icon: <BellRing className="w-12 h-12" />,
     visual: "monitor",
@@ -33,7 +35,7 @@ const projects = [
   {
     title: "Breast Tumor Detection Website",
     period: "Jun – Nov 2026",
-    image: "/project-covers/breast-tumor.svg",
+    image: publicAsset("project-covers/breast-tumor.svg"),
     imageAlt: "Visual aplikasi deteksi tumor dengan analisis citra AI",
     icon: <BrainCircuit className="w-12 h-12" />,
     visual: "scan",
@@ -47,7 +49,7 @@ const projects = [
   {
     title: "HeroSteps",
     period: "Feb – May 2026",
-    image: "/project-covers/herosteps.svg",
+    image: publicAsset("project-covers/herosteps.svg"),
     imageAlt: "Visual aplikasi mobile HeroSteps untuk aktivitas dan donasi",
     icon: <Smartphone className="w-12 h-12" />,
     visual: "mobile",
@@ -61,7 +63,7 @@ const projects = [
   {
     title: "ZeaScan",
     period: "Sep – Nov 2026",
-    image: "/project-covers/zeascan.svg",
+    image: publicAsset("project-covers/zeascan.svg"),
     imageAlt: "Visual aplikasi deteksi penyakit daun jagung ZeaScan",
     icon: <Leaf className="w-12 h-12" />,
     visual: "leaf",
