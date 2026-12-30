@@ -363,14 +363,14 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ repeat: Infinity, duration: 3.5 }}
-              className="absolute -left-5 top-14 rounded-xl border border-white/70 bg-white/90 px-2.5 py-2 shadow-xl backdrop-blur md:-left-12 md:top-16 md:rounded-2xl md:px-4 md:py-3"
+              className="absolute -left-3 bottom-12 z-10 rounded-xl border border-white/70 bg-white/90 px-2.5 py-2 shadow-xl backdrop-blur md:-left-12 md:bottom-auto md:top-16 md:rounded-2xl md:px-4 md:py-3"
             >
               <p className="text-[10px] font-semibold text-black md:text-sm">Data Analytics</p>
             </motion.div>
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 4.2 }}
-              className="absolute -right-5 bottom-16 rounded-xl bg-black px-2.5 py-2 text-white shadow-xl md:-right-14 md:bottom-20 md:rounded-2xl md:px-4 md:py-3"
+              className="absolute -right-3 bottom-1 z-10 rounded-xl bg-black px-2.5 py-2 text-white shadow-xl md:-right-14 md:bottom-20 md:rounded-2xl md:px-4 md:py-3"
             >
               <p className="text-[10px] font-semibold md:text-sm">AI & Vision</p>
             </motion.div>
