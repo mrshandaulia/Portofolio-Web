@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#dff7ed"/>
+      <stop offset="1" stop-color="#f3a2c3"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff75b4"/>
+      <stop offset="1" stop-color="#d51678"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="130" cy="790" r="260" fill="#ff1493" opacity=".09"/>
+  <circle cx="1480" cy="100" r="250" fill="#fff" opacity=".42"/>
+  <text x="130" y="190" fill="#1d1b20" font-family="Arial, sans-serif" font-size="72" font-weight="800">HeroSteps</text>
+  <text x="135" y="238" fill="#6c6470" font-family="Arial, sans-serif" font-size="24">Walk. Earn points. Share hope.</text>
+  <rect x="130" y="310" width="470" height="155" rx="28" fill="#fff" opacity=".92"/>
+  <text x="170" y="362" fill="#817680" font-family="Arial, sans-serif" font-size="20">TODAY'S ACTIVITY</text>
+  <text x="170" y="425" fill="#1d1b20" font-family="Arial, sans-serif" font-size="48" font-weight="800">8,420</text>
+  <text x="390" y="425" fill="#ff1493" font-family="Arial, sans-serif" font-size="24" font-weight="700">steps</text>
+  <rect x="130" y="492" width="470" height="155" rx="28" fill="#251e24"/>
+  <text x="170" y="544" fill="#d8ccd3" font-family="Arial, sans-serif" font-size="20">DONATION POINTS</text>
+  <text x="170" y="605" fill="#fff" font-family="Arial, sans-serif" font-size="48" font-weight="800">1,250</text>
+  <text x="390" y="605" fill="#78deb2" font-family="Arial, sans-serif" font-size="24" font-weight="700">pts</text>
+  <g transform="translate(820 58)">
+    <rect x="0" y="0" width="520" height="784" rx="84" fill="#1d1b20"/>
+    <rect x="24" y="24" width="472" height="736" rx="64" fill="#fff"/>
+    <rect x="194" y="44" width="132" height="30" rx="15" fill="#1d1b20"/>
+    <text x="260" y="132" text-anchor="middle" fill="#1d1b20" font-family="Arial, sans-serif" font-size="28" font-weight="700">Hello, Hero!</text>
+    <circle cx="260" cy="300" r="128" fill="#ffe1ef"/>
+    <circle cx="260" cy="300" r="104" fill="url(#phone)"/>
+    <text x="260" y="302" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="54" font-weight="800">8420</text>
+    <text x="260" y="342" text-anchor="middle" fill="#ffd9ea" font-family="Arial, sans-serif" font-size="20">STEPS</text>
+    <rect x="66" y="472" width="388" height="110" rx="24" fill="#f7f2f5"/>
+    <text x="94" y="516" fill="#817680" font-family="Arial, sans-serif" font-size="18">Today's donation</text>
+    <text x="94" y="558" fill="#1d1b20" font-family="Arial, sans-serif" font-size="34" font-weight="800">125 points</text>
+    <rect x="66" y="608" width="388" height="92" rx="46" fill="#251e24"/>
+    <text x="260" y="665" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="700">DONATE NOW</text>
+  </g>
+</svg>

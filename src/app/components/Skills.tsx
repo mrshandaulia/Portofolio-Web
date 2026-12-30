@@ -1,12 +1,24 @@
 import { motion } from "motion/react";
+import {
+  BarChart3,
+  BrainCircuit,
+  CheckCircle2,
+  Database,
+  GraduationCap,
+  Target,
+  Users,
+  Wrench,
+} from "lucide-react";
 
 const skillCategories = [
   {
     title: "Data & Analytics",
-    emoji: "📊",
+    icon: <BarChart3 className="h-5 w-5" />,
+    accent: "#ff1493",
     skills: [
       "SQL",
       "PostgreSQL",
+      "MySQL",
       "Microsoft Excel",
       "Power Query",
       "Pandas",
@@ -14,29 +26,40 @@ const skillCategories = [
       "EDA",
       "KPI Analysis",
       "Data Visualization",
+      "Statistical Analysis",
     ],
   },
   {
     title: "AI & Machine Learning",
-    emoji: "🧠",
+    icon: <BrainCircuit className="h-5 w-5" />,
+    accent: "#a78bfa",
     skills: [
       "Artificial Intelligence",
       "Machine Learning",
       "Computer Vision",
       "PyTorch",
+      "TensorFlow",
       "Image Classification",
       "Data Processing",
+      "Deep Learning",
     ],
   },
   {
     title: "Tools & Collaboration",
-    emoji: "🤝",
+    icon: <Wrench className="h-5 w-5" />,
+    accent: "#67e8f9",
     skills: [
       "Python",
+      "JavaScript",
+      "React.js",
+      "Node.js",
+      "REST API",
       "Microsoft Office",
       "VS Code",
       "Git",
       "GitHub",
+      "Jenkins",
+      "CI/CD",
       "Communication",
       "Teamwork",
       "Leadership",
@@ -60,7 +83,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-28 bg-black text-white relative overflow-hidden"
+      className="relative overflow-hidden bg-black py-20 text-white transition-colors duration-300 sm:py-28"
     >
       {/* Background decoration */}
       <div
@@ -78,13 +101,15 @@ export default function Skills() {
         }}
       />
       {/* Dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, #ff1493 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
+      <motion.div
+        className="skills-dot-grid absolute inset-0 pointer-events-none"
+        animate={{ backgroundPosition: ["0px 0px", "32px 32px"] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+      />
+      <motion.div
+        className="absolute right-[-12rem] top-1/3 h-96 w-96 rounded-full bg-[#ff1493]/[0.055] blur-3xl"
+        animate={{ scale: [1, 1.12, 1], x: [0, -18, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <div className="container mx-auto px-4 sm:px-6">
@@ -110,7 +135,7 @@ export default function Skills() {
         </motion.div>
 
         {/* Skill bars */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid gap-5 md:grid-cols-3 lg:gap-7 mb-16">
           {skillCategories.map((category, catIdx) => (
             <motion.div
               key={catIdx}
@@ -118,13 +143,27 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: catIdx * 0.15 }}
-              className="bg-white/4 backdrop-blur-sm rounded-2xl p-5 sm:p-7 border border-white/8 hover:border-[#ff1493]/30 transition-colors"
+              whileHover={{ y: -8, rotateX: 1.5, rotateY: catIdx % 2 ? -1.5 : 1.5 }}
+              style={{ transformPerspective: 900 }}
+              className="skill-category group relative overflow-hidden rounded-[24px] border border-white/[0.08] bg-white/[0.045] p-5 backdrop-blur-md sm:p-7"
             >
+              <motion.div
+                className="absolute -right-16 -top-16 h-40 w-40 rounded-full blur-3xl"
+                style={{ backgroundColor: `${category.accent}18` }}
+                animate={{ scale: [1, 1.18, 1], opacity: [0.55, 0.9, 0.55] }}
+                transition={{ duration: 5 + catIdx, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <div className="absolute inset-x-0 top-0 h-px opacity-70" style={{ background: `linear-gradient(90deg, transparent, ${category.accent}, transparent)` }} />
+
               {/* Category header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-[#ff1493]/15 flex items-center justify-center text-xl">
-                  {category.emoji}
-                </div>
+              <div className="relative flex items-center gap-3 mb-6">
+                <motion.div
+                  className="grid h-11 w-11 place-items-center rounded-[14px] border border-white/10"
+                  style={{ backgroundColor: `${category.accent}18`, color: category.accent }}
+                  whileHover={{ rotate: -8, scale: 1.08 }}
+                >
+                  {category.icon}
+                </motion.div>
                 <h3
                   className="text-xl text-white"
                   style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}
@@ -133,7 +172,7 @@ export default function Skills() {
                 </h3>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="relative flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIdx) => (
                   <motion.span
                     key={skill}
@@ -141,7 +180,8 @@ export default function Skills() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: catIdx * 0.08 + skillIdx * 0.025 }}
-                    className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300"
+                    whileHover={{ y: -3, scale: 1.04 }}
+                    className="skill-pill cursor-default rounded-full border border-white/[0.09] bg-white/[0.055] px-3 py-1.5 text-xs text-gray-300"
                   >
                     {skill}
                   </motion.span>
@@ -164,20 +204,23 @@ export default function Skills() {
             </p>
           </div>
 
-          <div className="flex gap-3 flex-wrap justify-center">
-            {techBadges.map((badge, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.04 }}
-                whileHover={{ scale: 1.1, y: -2 }}
-                className="px-4 py-2 rounded-full border border-white/10 text-sm text-gray-400 hover:border-[#ff1493]/40 hover:text-[#ff1493] transition-all cursor-default"
-              >
-                {badge}
-              </motion.span>
-            ))}
+          <div className="strength-marquee">
+            <div className="strength-track">
+              {[...techBadges, ...techBadges].map((badge, i) => (
+                <motion.span
+                  key={`${badge}-${i}`}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (i % techBadges.length) * 0.04 }}
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  className="strength-pill"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#ff1493]" />
+                  {badge}
+                </motion.span>
+              ))}
+            </div>
           </div>
         </motion.div>
 
@@ -190,16 +233,23 @@ export default function Skills() {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4"
         >
           {[
-            { value: "10,000", label: "Sales Records Analyzed", icon: "📈" },
-            { value: "2,700", label: "Corn Leaf Images Prepared", icon: "🌽" },
-            { value: "30", label: "Members Coordinated", icon: "🤝" },
-            { value: "1,000+", label: "Campus Event Participants", icon: "🎓" },
+            { value: "10,000", label: "Sales Records Analyzed", icon: <Database className="h-5 w-5" /> },
+            { value: "2,700", label: "Corn Leaf Images Prepared", icon: <Target className="h-5 w-5" /> },
+            { value: "30", label: "Members Coordinated", icon: <Users className="h-5 w-5" /> },
+            { value: "1,000+", label: "Campus Event Participants", icon: <GraduationCap className="h-5 w-5" /> },
           ].map((stat, i) => (
-            <div
+            <motion.div
               key={i}
-              className="bg-white/4 rounded-2xl p-5 text-center border border-white/8"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
+              whileHover={{ y: -6, borderColor: "rgba(255,20,147,.38)" }}
+              className="skill-stat relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 text-center"
             >
-              <div className="text-2xl mb-2">{stat.icon}</div>
+              <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-xl border border-[#ff1493]/20 bg-[#ff1493]/10 text-[#ff1493]">
+                {stat.icon}
+              </div>
               <p
                 className="text-3xl text-[#ff1493] mb-1"
                 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}
@@ -207,7 +257,7 @@ export default function Skills() {
                 {stat.value}
               </p>
               <p className="text-gray-400 text-xs">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
         </motion.div>
       </div>

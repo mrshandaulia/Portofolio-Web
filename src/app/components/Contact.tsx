@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Mail, Linkedin, Github, Instagram, Send, MapPin, Clock, Loader2 } from "lucide-react";
+import { Mail, Linkedin, Github, Instagram, Send, MapPin, Phone, Loader2 } from "lucide-react";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { toast } from "sonner";
@@ -13,9 +13,9 @@ const socials = [
 ];
 
 const contactInfo = [
+  { icon: <Phone className="w-4 h-4" />, label: "Phone", value: "0895414990304" },
   { icon: <Mail className="w-4 h-4" />, label: "Email", value: "mrshndauliasr@gmail.com" },
   { icon: <MapPin className="w-4 h-4" />, label: "Location", value: "Manado, North Sulawesi, Indonesia" },
-  { icon: <Clock className="w-4 h-4" />, label: "Focus", value: "Data Analytics, BI & AI" },
 ];
 
 export default function Contact() {
@@ -186,9 +186,9 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl dark:bg-[#151515]">
               <h4
-                className="text-black text-xl mb-6"
+                className="text-black text-xl mb-6 dark:text-white"
                 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}
               >
                 Send a message 💌
@@ -207,7 +207,7 @@ export default function Contact() {
                         if (errors.name) setErrors({ ...errors, name: "" });
                       }}
                       placeholder="Your name"
-                      className={`w-full px-4 py-3 bg-gray-50 border ${errors.name ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 text-sm`}
+                      className={`w-full px-4 py-3 bg-gray-50 border ${errors.name ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 text-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
                     />
                     {errors.name && (
                       <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="text-[10px] text-[#ff1493] mt-1 font-medium ml-1">
@@ -227,7 +227,7 @@ export default function Contact() {
                         if (errors.email) setErrors({ ...errors, email: "" });
                       }}
                       placeholder="your@email.com"
-                      className={`w-full px-4 py-3 bg-gray-50 border ${errors.email ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 text-sm`}
+                      className={`w-full px-4 py-3 bg-gray-50 border ${errors.email ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 text-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
                     />
                     {errors.email && (
                       <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="text-[10px] text-[#ff1493] mt-1 font-medium ml-1">
@@ -249,7 +249,7 @@ export default function Contact() {
                       if (errors.subject) setErrors({ ...errors, subject: "" });
                     }}
                     placeholder="What's this about?"
-                    className={`w-full px-4 py-3 bg-gray-50 border ${errors.subject ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 text-sm`}
+                    className={`w-full px-4 py-3 bg-gray-50 border ${errors.subject ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 text-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
                   />
                   {errors.subject && (
                     <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="text-[10px] text-[#ff1493] mt-1 font-medium ml-1">
@@ -270,7 +270,7 @@ export default function Contact() {
                       if (errors.message) setErrors({ ...errors, message: "" });
                     }}
                     placeholder="Tell me about your project..."
-                    className={`w-full px-4 py-3 bg-gray-50 border ${errors.message ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 resize-none text-sm`}
+                    className={`w-full px-4 py-3 bg-gray-50 border ${errors.message ? 'border-[#ff1493]' : 'border-gray-200'} rounded-xl focus:border-[#ff1493] focus:outline-none transition-colors text-black placeholder-gray-300 resize-none text-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white`}
                   />
                   {errors.message && (
                     <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="text-[10px] text-[#ff1493] mt-1 font-medium ml-1">

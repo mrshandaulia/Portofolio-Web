@@ -33,7 +33,7 @@ const traits = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 sm:py-28 bg-black text-white relative overflow-hidden">
+    <section id="about" className="relative overflow-hidden bg-black py-20 text-white transition-colors duration-300 sm:py-28">
       {/* Background decoration */}
       <div
         className="absolute top-0 left-0 w-full h-full pointer-events-none"
@@ -169,15 +169,16 @@ export default function About() {
             </h3>
 
             <p className="text-gray-400 mb-4 leading-relaxed">
-              I&apos;m an Informatics student at Universitas Klabat with a strong
-              foundation in data analytics, data processing, and artificial
-              intelligence. Through academic and project work, I collect, clean,
-              process, and analyze data to find useful insights.
+              I&apos;m a Computer Science graduate from Universitas Klabat with a
+              strong foundation in software development, artificial intelligence,
+              and data analytics. Through academic and project work, I develop
+              AI-powered applications, build machine learning models, process
+              datasets, and integrate REST APIs into web-based systems.
             </p>
             <p className="text-gray-400 mb-8 leading-relaxed">
-              I work with Python, SQL, PostgreSQL, Excel, and Power Query. I also
-              enjoy building AI and computer vision applications, and have
-              coordinated student teams and campus events.
+              I work with Python, SQL, database systems, and modern development
+              tools. I bring analytical thinking, problem-solving, and leadership
+              to technical projects and cross-functional collaboration.
             </p>
 
             <a

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eff8dc"/>
+      <stop offset="1" stop-color="#cdeba7"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b9d94d"/>
+      <stop offset="1" stop-color="#4b8c30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1450" cy="90" r="260" fill="#fff" opacity=".38"/>
+  <circle cx="80" cy="860" r="280" fill="#6da82d" opacity=".09"/>
+  <rect x="72" y="72" width="1456" height="756" rx="38" fill="#fff" opacity=".96"/>
+  <rect x="72" y="72" width="1456" height="82" rx="38" fill="#17351f"/>
+  <rect x="72" y="124" width="1456" height="30" fill="#17351f"/>
+  <text x="120" y="125" fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="700">ZeaScan</text>
+  <text x="1438" y="125" text-anchor="end" fill="#bcd7a8" font-family="Arial, sans-serif" font-size="18">Corn Leaf Disease Detection</text>
+  <rect x="118" y="190" width="650" height="590" rx="28" fill="#eef4df"/>
+  <text x="158" y="238" fill="#17351f" font-family="Arial, sans-serif" font-size="22" font-weight="700">UPLOAD IMAGE</text>
+  <g transform="translate(198 290)">
+    <path d="M270 0 C430 40 540 155 490 320 C450 465 250 500 70 380 C-45 302 58 62 270 0Z" fill="url(#leaf)" stroke="#2d6b2d" stroke-width="8"/>
+    <path d="M90 370 C170 295 250 220 430 86" fill="none" stroke="#d7ef91" stroke-width="16" stroke-linecap="round"/>
+    <g fill="#6f9d39" opacity=".82">
+      <ellipse cx="150" cy="280" rx="48" ry="24" transform="rotate(-32 150 280)"/>
+      <ellipse cx="250" cy="210" rx="52" ry="25" transform="rotate(-38 250 210)"/>
+      <ellipse cx="348" cy="145" rx="52" ry="24" transform="rotate(-38 348 145)"/>
+      <ellipse cx="390" cy="270" rx="44" ry="22" transform="rotate(22 390 270)"/>
+      <ellipse cx="210" cy="360" rx="40" ry="20" transform="rotate(18 210 360)"/>
+    </g>
+  </g>
+  <rect x="808" y="190" width="674" height="590" rx="28" fill="#17351f"/>
+  <text x="850" y="238" fill="#bcd7a8" font-family="Arial, sans-serif" font-size="18" font-weight="700">REAL-TIME ANALYSIS</text>
+  <rect x="850" y="275" width="590" height="125" rx="22" fill="#244934"/>
+  <text x="886" y="320" fill="#cbdabf" font-family="Arial, sans-serif" font-size="18">Detected condition</text>
+  <text x="886" y="365" fill="#fff" font-family="Arial, sans-serif" font-size="32" font-weight="700">Northern Leaf Blight</text>
+  <text x="850" y="470" fill="#bcd7a8" font-family="Arial, sans-serif" font-size="18" font-weight="700">CONFIDENCE</text>
+  <rect x="850" y="495" width="590" height="28" rx="14" fill="#345342"/>
+  <rect x="850" y="495" width="414" height="28" rx="14" fill="#91bf53"/>
+  <text x="1440" y="550" text-anchor="end" fill="#fff" font-family="Arial, sans-serif" font-size="42" font-weight="700">70%</text>
+  <rect x="850" y="590" width="590" height="130" rx="22" fill="#fff"/>
+  <text x="886" y="634" fill="#17351f" font-family="Arial, sans-serif" font-size="18" font-weight="700">RECOMMENDATION</text>
+  <text x="886" y="674" fill="#5b685d" font-family="Arial, sans-serif" font-size="18">Separate infected plants and apply targeted treatment.</text>
+</svg>

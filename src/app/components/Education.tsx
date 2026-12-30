@@ -84,7 +84,7 @@ export default function Education() {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
   return (
-    <section id="education" className="py-20 sm:py-28 bg-white relative overflow-hidden">
+    <section id="education" className="relative overflow-hidden bg-white py-20 transition-colors duration-300 dark:bg-[#0d0d0d] sm:py-28">
       {/* Background decoration */}
       <div
         className="absolute top-0 right-0 w-1/2 h-1/2 pointer-events-none"
@@ -115,7 +115,7 @@ export default function Education() {
             My journey
           </span>
           <h2
-            className="text-4xl md:text-5xl text-black"
+            className="text-4xl text-black md:text-5xl dark:text-white"
             style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}
           >
             Education &amp; <span className="text-[#ff1493]">Learning</span>
@@ -123,7 +123,7 @@ export default function Education() {
         </motion.div>
 
         {/* Main layout: timeline + campus photo */}
-        <div className="grid md:grid-cols-3 gap-10 mb-16 items-start">
+        <div className="grid md:grid-cols-3 gap-10 items-start">
           {/* Timeline — left 2 cols */}
           <div className="md:col-span-2 md:pt-12">
             <div className="relative">
@@ -156,13 +156,13 @@ export default function Education() {
                   {/* Card */}
                   <motion.div
                     whileHover={{ x: 4 }}
-                    className="flex-1 min-w-0 bg-white border border-gray-100 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md hover:border-[#ff1493]/20 transition-all"
+                    className="flex-1 min-w-0 bg-white border border-gray-100 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md hover:border-[#ff1493]/20 transition-all dark:border-white/10 dark:bg-white/[0.035]"
                   >
                     {/* Header */}
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                       <div>
                         <h3
-                          className="text-xl text-black"
+                          className="text-xl text-black dark:text-white"
                           style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}
                         >
                           {item.degree}
@@ -204,8 +204,8 @@ export default function Education() {
             </div>
           </div>
 
-          {/* Right: Campus photo + Certifications */}
-          <div className="flex flex-col gap-6">
+          {/* Right: Campus photo */}
+          <div className="flex flex-col gap-6 md:mt-12">
             {/* Campus photo frame */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -250,87 +250,100 @@ export default function Education() {
               </div>
             </motion.div>
 
-            {/* Certifications */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="bg-black rounded-2xl p-6 text-white"
-            >
-              <h4
-                className="text-white mb-5"
-                style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}
-              >
-                Certifications 🎖️
-              </h4>
-              <div className="space-y-4">
-                {certifications.map((cert, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: 10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.1 }}
-                    className="flex items-start gap-4 pb-4 border-b border-white/8 last:border-0 last:pb-0"
-                  >
-                    {cert.image ? (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCert(cert.image)}
-                        aria-label={`View ${cert.name} certificate`}
-                        className="w-16 h-12 rounded bg-white/10 overflow-hidden flex-shrink-0 border border-white/20 group/cert relative cursor-pointer"
-                      >
-                        <ImageWithFallback
-                          src={cert.image}
-                          alt=""
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover/cert:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/cert:opacity-100 transition-opacity flex items-center justify-center">
-                          <Sparkles className="w-3 h-3 text-white" />
-                        </div>
-                      </button>
-                    ) : cert.pdf ? (
-                      <a
-                        href={cert.pdf.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open ${cert.name} PDF in a new tab`}
-                        className="w-16 h-12 rounded bg-white overflow-hidden flex-shrink-0 border border-white/20 block hover:border-[#ff1493] transition-colors"
-                      >
-                        <img
-                          src={cert.pdf.cover}
-                          alt={`${cert.name} cover page`}
-                          className="w-full h-full object-contain"
-                        />
-                      </a>
-                    ) : (
-                      <div className="w-16 h-12 rounded bg-white/10 flex-shrink-0 border border-white/20 flex items-center justify-center">
-                        <Award className="w-5 h-5 text-[#ff1493]" />
-                      </div>
-                    )}
-
-                    <div className="flex-1">
-                      <p className="text-sm font-medium leading-tight mb-1">{cert.name}</p>
-                      <p className="text-[11px] text-gray-400">{cert.issuer}</p>
-                      {cert.pdf && (
-                        <a
-                          href={cert.pdf.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 mt-1 text-[11px] text-[#ff8ac5] hover:text-white transition-colors"
-                        >
-                          Open certificate PDF
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
           </div>
         </div>
+
+        {/* Certifications — horizontal showcase below education */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65 }}
+          className="mt-16 sm:mt-20"
+        >
+          <div className="mb-8 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#ff1493]/15 bg-[#ff1493]/8 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#ff1493]">
+              <Award className="h-4 w-4" />
+              Achievements
+            </span>
+            <h3
+              className="mt-4 text-3xl text-black dark:text-white md:text-4xl"
+              style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}
+            >
+              Certifications
+            </h3>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {certifications.map((cert, i) =>
+              cert.pdf ? (
+                <motion.a
+                  key={cert.name}
+                  href={cert.pdf.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12, duration: 0.55 }}
+                  whileHover={{ y: -10, rotateX: 2, rotateY: i === 1 ? -2 : 2 }}
+                  style={{ transformPerspective: 900 }}
+                  className="group relative min-h-[290px] overflow-hidden rounded-[24px] border border-gray-100 bg-white p-4 shadow-[0_14px_45px_rgba(0,0,0,.08)] transition-all hover:border-[#ff1493]/35 hover:shadow-[0_24px_70px_rgba(255,20,147,.16)] dark:border-white/10 dark:bg-white/[0.035]"
+                >
+                  <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff1493] to-[#ffb3d9] transition-transform duration-500 group-hover:scale-x-100" />
+                  <div className="relative h-44 overflow-hidden rounded-[18px] border border-gray-100 bg-[#f4f4f4] dark:border-white/10 dark:bg-black/20">
+                    <img
+                      src={cert.pdf.cover}
+                      alt={`${cert.name} cover page`}
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70" />
+                    <div className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-white text-[#ff1493] shadow-lg transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                      <ExternalLink className="h-4 w-4" />
+                    </div>
+                  </div>
+                  <div className="px-1 pt-4">
+                    <p className="text-base font-semibold leading-snug text-black dark:text-white">{cert.name}</p>
+                    <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{cert.issuer}</p>
+                  </div>
+                </motion.a>
+              ) : (
+                <motion.button
+                  key={cert.name}
+                  type="button"
+                  onClick={() => cert.image && setSelectedCert(cert.image)}
+                  aria-label={`View ${cert.name} certificate`}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12, duration: 0.55 }}
+                  whileHover={{ y: -10, rotateX: 2, rotateY: i === 1 ? -2 : 2 }}
+                  style={{ transformPerspective: 900 }}
+                  className="group relative min-h-[290px] cursor-pointer overflow-hidden rounded-[24px] border border-gray-100 bg-white p-4 text-left shadow-[0_14px_45px_rgba(0,0,0,.08)] transition-all hover:border-[#ff1493]/35 hover:shadow-[0_24px_70px_rgba(255,20,147,.16)] dark:border-white/10 dark:bg-white/[0.035]"
+                >
+                  <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff1493] to-[#ffb3d9] transition-transform duration-500 group-hover:scale-x-100" />
+                  <div className="relative h-44 overflow-hidden rounded-[18px] border border-gray-100 bg-[#f4f4f4] dark:border-white/10 dark:bg-black/20">
+                    {cert.image && (
+                      <ImageWithFallback
+                        src={cert.image}
+                        alt={`${cert.name} certificate`}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-70" />
+                    <div className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-white text-[#ff1493] shadow-lg transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                      <Sparkles className="h-4 w-4" />
+                    </div>
+                  </div>
+                  <div className="px-1 pt-4">
+                    <p className="text-base font-semibold leading-snug text-black dark:text-white">{cert.name}</p>
+                    <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{cert.issuer}</p>
+                  </div>
+                </motion.button>
+              )
+            )}
+          </div>
+        </motion.div>
       </div>
 
       {/* Lightbox / Zoom Overlay */}
