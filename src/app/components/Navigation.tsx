@@ -36,18 +36,31 @@ export default function Navigation() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 32);
-      const sections = navLinks.map((link) => link.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && window.scrollY >= section.offsetTop - 160) {
-          setActive(sections[i]);
-          break;
+      const marker = Math.min(window.innerHeight * 0.28, 220);
+
+      let current = "home";
+      for (const link of navLinks) {
+        const id = link.href.slice(1);
+        const section = document.getElementById(id);
+        if (!section) continue;
+
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= marker) {
+          current = id;
         }
       }
+
+      setActive(current);
     };
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    document.addEventListener("scroll", handleScroll, true);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      document.removeEventListener("scroll", handleScroll, true);
+    };
   }, []);
 
   return (
