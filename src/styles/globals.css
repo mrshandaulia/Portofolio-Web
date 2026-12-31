@@ -389,6 +389,32 @@ body {
     background-size: 38px 38px;
   }
 
+  .project-cover {
+    min-width: 0;
+  }
+
+  .project-status {
+    max-width: 58%;
+  }
+
+  .project-data-bars {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  #projects h2,
+  #education h2,
+  #experience h2,
+  #skills h2,
+  #contact h2 {
+    line-height: 1.05;
+  }
+
+  #projects .project-cover-vignette {
+    background:
+      linear-gradient(180deg, rgba(5, 8, 18, 0.04) 0%, rgba(5, 8, 18, 0.16) 52%, rgba(5, 8, 18, 0.74) 100%);
+  }
+
   section {
     scroll-margin-top: 76px;
   }

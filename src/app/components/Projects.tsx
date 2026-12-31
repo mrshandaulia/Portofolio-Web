@@ -7,8 +7,8 @@ const projects = [
   {
     title: "Cafe Sales Performance Analysis",
     period: "Nov 2026",
-    image: publicAsset("project-covers/cafe-sales.svg"),
-    imageAlt: "Visual dashboard analisis penjualan cafe",
+    image: publicAsset("dataanalyst.png"),
+    imageAlt: "Dashboard analisis penjualan cafe",
     icon: <BarChart3 className="w-12 h-12" />,
     visual: "dashboard",
     status: "Data analyzed",
@@ -35,8 +35,8 @@ const projects = [
   {
     title: "Breast Tumor Detection Website",
     period: "Jun – Nov 2026",
-    image: publicAsset("project-covers/breast-tumor.svg"),
-    imageAlt: "Visual aplikasi deteksi tumor dengan analisis citra AI",
+    image: publicAsset("breast-cancer.png"),
+    imageAlt: "Antarmuka aplikasi deteksi dan klasifikasi tumor payudara",
     icon: <BrainCircuit className="w-12 h-12" />,
     visual: "scan",
     status: "AI model 93%",
@@ -49,8 +49,8 @@ const projects = [
   {
     title: "HeroSteps",
     period: "Feb – May 2026",
-    image: publicAsset("project-covers/herosteps.svg"),
-    imageAlt: "Visual aplikasi mobile HeroSteps untuk aktivitas dan donasi",
+    image: publicAsset("herosteps.png"),
+    imageAlt: "Antarmuka aplikasi mobile HeroSteps",
     icon: <Smartphone className="w-12 h-12" />,
     visual: "mobile",
     status: "8,420 steps",
@@ -63,8 +63,8 @@ const projects = [
   {
     title: "ZeaScan",
     period: "Sep – Nov 2026",
-    image: publicAsset("project-covers/zeascan.svg"),
-    imageAlt: "Visual aplikasi deteksi penyakit daun jagung ZeaScan",
+    image: publicAsset("seascan.png"),
+    imageAlt: "Antarmuka aplikasi deteksi penyakit daun jagung ZeaScan",
     icon: <Leaf className="w-12 h-12" />,
     visual: "leaf",
     status: "Scan complete",
@@ -111,7 +111,7 @@ export default function Projects() {
         </motion.div>
 
         {/* Projects grid */}
-        <div className="grid gap-5 md:grid-cols-2 lg:gap-7">
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:gap-7">
           {projects.map((project, index) => (
             <motion.div
               key={index}
@@ -121,10 +121,10 @@ export default function Projects() {
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -8, rotateX: 1.5, rotateY: index % 2 ? -1.5 : 1.5 }}
               style={{ transformPerspective: 900 }}
-              className="group relative overflow-hidden rounded-[28px] border border-gray-100 bg-white shadow-[0_8px_35px_rgba(0,0,0,.07)] transition-all hover:border-[#ff1493]/30 hover:shadow-[0_24px_70px_rgba(255,20,147,.14)] dark:border-white/10 dark:bg-white/[0.035]"
+              className="group relative overflow-hidden rounded-[24px] border border-gray-100 bg-white shadow-[0_8px_35px_rgba(0,0,0,.07)] transition-all hover:border-[#ff1493]/30 hover:shadow-[0_24px_70px_rgba(255,20,147,.14)] sm:rounded-[28px] dark:border-white/10 dark:bg-white/[0.035]"
             >
               <div
-                className="project-cover relative flex h-52 overflow-hidden items-center justify-center text-white bg-gray-900"
+                className="project-cover relative flex h-[208px] overflow-hidden items-center justify-center text-white bg-gray-900 sm:h-52"
               >
                 <motion.img
                   src={project.image}
@@ -191,30 +191,30 @@ export default function Projects() {
                   </div>
                 )}
 
-                <div className="absolute right-5 top-4 text-7xl font-bold text-white/[0.07]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <div className="absolute right-4 top-3 text-5xl font-bold text-white/[0.07] sm:right-5 sm:top-4 sm:text-7xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                   0{index + 1}
                 </div>
                 <motion.div
                   whileHover={{ scale: 1.12, rotate: -5 }}
-                  className="relative flex flex-col items-center gap-3"
+                  className="relative flex flex-col items-center gap-2 sm:gap-3"
                 >
-                  <div className="project-glass-icon relative grid h-20 w-20 place-items-center rounded-[24px] border border-white/35 bg-white/15 text-white/95 backdrop-blur-md">
+                  <div className="project-glass-icon relative grid h-16 w-16 place-items-center rounded-[20px] border border-white/35 bg-white/15 text-white/95 backdrop-blur-md sm:h-20 sm:w-20 sm:rounded-[24px] [&>svg]:h-9 [&>svg]:w-9 sm:[&>svg]:h-12 sm:[&>svg]:w-12">
                     {project.icon}
                   </div>
-                  <span className="text-xs tracking-[0.2em] uppercase text-white/70">
+                  <span className="text-[10px] tracking-[0.16em] uppercase text-white/70 sm:text-xs sm:tracking-[0.2em]">
                     {project.period}
                   </span>
                 </motion.div>
 
-                <div className="project-status absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3 py-2 text-[11px] font-medium text-white/90 backdrop-blur-md">
+                <div className="project-status absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-2.5 py-1.5 text-[10px] font-medium text-white/90 backdrop-blur-md sm:bottom-4 sm:right-4 sm:gap-2 sm:px-3 sm:py-2 sm:text-[11px]">
                   <span className="project-status-dot relative h-2 w-2 rounded-full bg-emerald-400" />
                   {project.status}
                 </div>
 
                 {/* Featured badge */}
                 {project.featured && (
-                  <div className="absolute top-4 left-4">
-                    <span className="rounded-full bg-[#ff1493] px-3 py-1 text-xs text-white shadow-md">
+                  <div className="absolute left-3 top-3 sm:left-4 sm:top-4">
+                    <span className="rounded-full bg-[#ff1493] px-2.5 py-1 text-[10px] text-white shadow-md sm:px-3 sm:text-xs">
                       Featured
                     </span>
                   </div>
@@ -222,7 +222,7 @@ export default function Projects() {
               </div>
 
               {/* Content */}
-              <div className="p-5 sm:p-6">
+              <div className="p-4 sm:p-6">
                 <div className="mb-2">
                   <h3
                     className="text-xl text-black dark:text-white"

@@ -207,7 +207,7 @@ export default function Hero() {
       />
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
 
-      <div className="container relative z-10 mx-auto grid items-center gap-4 px-4 py-2 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:px-8 md:py-12 lg:gap-16">
+      <div className="container relative z-10 mx-auto grid items-center gap-3 px-4 py-2 sm:gap-4 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:px-8 md:py-12 lg:gap-16">
         <div className="order-2 md:order-1">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -237,7 +237,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.65 }}
-            className="relative max-w-3xl text-[2.65rem] leading-[0.92] tracking-[-0.04em] text-black sm:text-6xl md:text-[5.2rem] dark:text-white"
+            className="relative max-w-3xl text-[2.35rem] leading-[0.94] tracking-[-0.04em] text-black min-[380px]:text-[2.65rem] sm:text-6xl md:text-[5.2rem] dark:text-white"
             style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}
           >
             Turning data into
@@ -316,7 +316,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9, rotate: 3 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ delay: 0.25, duration: 0.75 }}
-          className="order-1 mx-auto flex h-[290px] w-[230px] items-center justify-center md:order-2 md:h-[500px] md:w-[380px]"
+          className="order-1 mx-auto flex h-[250px] w-[210px] items-center justify-center min-[380px]:h-[290px] min-[380px]:w-[230px] md:order-2 md:h-[500px] md:w-[380px]"
         >
           <motion.div
             animate={{ x: pointer.x, y: pointer.y }}
